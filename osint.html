@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Open Source Intelligence · The Liberty Man</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#121417,#eceae6);--mute:light-dark(#585c63,#a3a7ad);--line:light-dark(#e3e3df,#262a30);--zone:light-dark(#f1f2ea,#171a16);--card:light-dark(#ffffff,#15181c);--red:#d0142c;--olive:light-dark(#4d5a2c,#9fb06a);--studio:#0c0e11}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(150px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1100px;margin:0 auto}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--studio);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(12,14,17,.95);backdrop-filter:blur(8px);color:#fff;padding-block:12px}
+.hd{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-family:"Barlow Condensed";font-weight:800;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(208,20,44,.25)}
+.back{margin-left:auto;text-decoration:none;font-weight:500;font-size:15px;opacity:.85}
+.back:hover{opacity:1;color:#ff6b7c}
+.hero{background:var(--studio);color:#fff;padding-block:clamp(36px,5vw,64px) 28px}
+.hero h1{font-size:clamp(42px,6vw,72px);font-weight:800;margin:10px 0 12px}
+.kicker{color:#ff6b7c;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:14px}
+.lede{color:#c9ccd1;max-width:40em;font-size:18px;margin:0}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.stats b{font-family:"Barlow Condensed";font-size:30px;display:block;line-height:1}
+.stats span{font-size:14px;color:#a8acb2}
+.tools{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:15;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.search{width:100%;font:16px Barlow,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:thin}
+.chips a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--zone);color:var(--olive);white-space:nowrap}
+.chips a.empty{opacity:.5}
+.chips a:hover{background:var(--olive);color:var(--bg)}
+main{padding-block:28px 60px}
+section.region{padding-block:22px;border-bottom:1px solid var(--line)}
+.rhd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rhd h2{font-size:30px;font-weight:800}
+.count{font-size:14px;color:var(--mute)}
+.threat{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;letter-spacing:.03em;padding:3px 10px;border-radius:3px;margin-bottom:10px}
+.note{background:var(--zone);border-left:4px solid var(--olive);padding:10px 14px;border-radius:4px;margin:0 0 12px;font-size:16px}
+.note b{color:var(--olive)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;transition:border-color .15s,transform .15s}
+li a:hover{border-color:var(--red);transform:translateY(-1px)}
+.t{font-weight:600;line-height:1.35}
+.src{grid-row:2;font-size:14px;color:var(--mute)}
+.ext{grid-row:1/3;grid-column:2;color:var(--red);font-size:20px}
+.none{color:var(--mute);font-style:italic;font-size:15px}
+.nores{display:none;color:var(--mute);padding:30px 0}
+footer{background:var(--studio);color:#a8acb2;font-size:14px;padding-block:26px}
+footer a{color:#d7d9dc}
+@media(max-width:600px){.rhd h2{font-size:25px}}
+</style>
+</head>
+<body><div style="background:#f5c542;color:#111;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;position:relative;z-index:50">Design preview for John Moore. This is not the official site. Visit <a href="https://www.thelibertyman.com/" style="color:#111">thelibertyman.com</a>.</div>
+<header><div class="hd wrap pad">
+  <a class="logo" href="index.html"><i></i>The Liberty Man</a>
+  <a class="back" href="index.html#library">← Back to the library</a>
+</div></header>
+
+<section class="hero"><div class="wrap pad">
+  <div class="kicker">Open Source Intelligence</div>
+  <h1>The latest intelligence from open sources</h1>
+  <p class="lede">John's world briefing: news and analysis sorted by region. Every link opens in a new tab.</p>
+  <div class="stats">
+    <div><b id="nLinks">0</b><span>links</span></div>
+    <div><b id="nRegions">0</b><span>regions</span></div>
+    <div><b>Nov 2022</b><span>current list collected</span></div>
+  </div>
+</div></section>
+
+<div class="tools"><div class="wrap pad">
+  <input class="search" id="q" type="search" placeholder="Search headlines, sources or regions…" aria-label="Search links">
+  <nav class="chips" id="chips" aria-label="Jump to region"></nav>
+</div></div>
+
+<main class="wrap pad">
+  <div id="list"></div>
+  <p class="nores" id="nores">No links match that search.</p>
+</main>
+
+<footer><div class="wrap pad">Links go to outside sites; The Liberty Man does not control their content. <a href="index.html">TheLibertyMan.com</a></div></footer>
+
+<script>
+const R=[
+ {n:"Propaganda",notes:["The Smith-Mundt Act of 1947 was repealed."],l:[]},
+ {n:"Economy",read:"“The Creature from Jekyll Island” by G. Edward Griffin",l:[
+  "https://gellerreport.com/2022/11/dod-records-reveal-u-s-funding-of-anthrax-lab.html/"]},
+ {n:"Americas (No Borders Here)",l:[
+  "https://leohohmann.com/2022/11/17/chuck-schumer-talks-about-need-to-replace-americans-with-illegal-immigrants-because-were-not-reproducing-like-we-used-to/",
+  "https://www.jihadwatch.org/2022/11/pennsylvania-muslim-gets-17-years-in-prison-for-jihad-plot-to-bomb-church",
+  "https://www.theguardian.com/world/2022/nov/18/fbi-director-very-concerned-by-reports-of-secret-chinese-police-stations-in-us",
+  "https://www.jihadwatch.org/2022/11/fbi-top-dog-refuses-to-answer-whether-bureau-had-sources-dressed-as-trump-supporters-on-jan-6",
+  "https://understandingthethreat.com/dallas-county-commission-hosts-hamas-terrorist/",
+  ["https://www.dvidshub.net/publication/issues/65620","DVIDS publication, issue 65620"]]},
+ {n:"Canada",l:[
+  "https://www.theguardian.com/world/2022/nov/16/xi-trudeau-canada-china-g20",
+  "https://www.jihadwatch.org/2022/11/chinas-xi-jinping-dresses-down-justin-trudeau-over-inappropriate-leak-to-the-papers",
+  "https://www.jihadwatch.org/2022/11/inquiry-into-trudeaus-use-of-emergency-act-says-at-no-time-did-freedom-convoy-pose-threat-to-canadas-security",
+  "https://www.voanews.com/a/canada-reacts-to-alleged-chinese-political-interference-/6839397.html"]},
+ {n:"Israel / Judea / Samaria",l:[
+  ["https://www.jpost.com/israel-news/article-722771","Jerusalem Post: Israel news, article 722771"],
+  "https://www.jihadwatch.org/2022/11/3-jews-were-murdered-in-israel-why-does-it-get-so-much-less-of-a-response-than-cultural-antisemitism",
+  "https://gellerreport.com/2022/11/israeli-official-iran-for-uav-attack-on-oil-tanker.html/",
+  ["https://www.jpost.com/middle-east/iran-news/article-722678","Jerusalem Post: Iran news, article 722678"],
+  ["https://www.jpost.com/arab-israeli-conflict/article-722721","Jerusalem Post: Arab-Israeli conflict, article 722721"],
+  ["https://www.jpost.com/breaking-news/article-722727","Jerusalem Post: breaking news, article 722727"]]},
+ {n:"Australia / New Zealand / Nauru",threat:"Current threat level Australia: PROBABLE",l:[
+  "https://www.theguardian.com/commentisfree/2022/nov/16/a-symbolic-stabilising-step-is-one-thing-but-do-australia-and-china-have-enough-shared-interests-for-progress",
+  "https://www.jihadwatch.org/2022/11/australia-teen-converts-to-islam-plots-jihad-massacre-at-home-opts-instead-to-blow-himself-up-in-iraq"]},
+ {n:"Africa",l:[]},
+ {n:"EU / Eurabia",l:[
+  "https://www.voanews.com/a/us-nato-investigating-reports-of-deadly-russian-missile-strike-in-poland-/6836319.html",
+  "https://www.jihadwatch.org/2022/11/italy-muslim-arrested-for-torture-and-abuse-of-two-people-including-a-teenager-who-refused-to-fight-for-isis",
+  ["https://sof.news/video/iw-eastern-europe/","Irregular warfare in Eastern Europe (video)"]]},
+ {n:"Baltics / Estonia / Latvia / Lithuania / Kaliningrad / Belarus",l:[
+  "https://www.baltictimes.com/russia_is_fully_responsible_for_incident_in_poland_-_expert/",
+  "https://www.baltictimes.com/lithuania_s_state_defense_council_to_convene_on_monday/",
+  "https://www.baltictimes.com/nato_to_focus_more_on_air_defense_after_poland_incident___lithuanian_ambassador/",
+  "https://www.baltictimes.com/security_situation_in_latvia_unchanged_even_after_incident_in_poland_-_pabriks/",
+  "https://www.baltictimes.com/consequences_of_russian_aggression_go_well_beyond_ukraine/",
+  "https://www.baltictimes.com/estonian_president__without_putin_s_war_in_ukraine__missiles_would_not_fall_in_poland/",
+  "https://www.baltictimes.com/nato_s_ambition_is_sweden__finland_s_membership_before_vilnius_summit___lithuania/",
+  "https://www.baltictimes.com/finnish__estonian_navy_chiefs_meet_in_tallinn/"]},
+ {n:"Ukraine",l:[
+  ["https://sof.news/ukraine/crs-ukrainian-military-performance/","CRS: Ukrainian military performance"],
+  "https://www.defensenews.com/pentagon/2022/11/16/pentagon-says-poland-blast-likely-caused-by-ukrainian-missile/"]},
+ {n:"Balkans / Liberland / Serbia / Kosovo / Macedonia / Albania / Montenegro / Romania / Moldova / Greece / Cyprus / Turkey / Slovenia / BiH",short:"Balkans & Turkey",l:[
+  "https://nordicmonitor.com/2022/11/district-governor-who-facilitated-deadly-isis-suicide-bombing-rewarded-by-govt-in-turkey/",
+  "https://nordicmonitor.com/2022/11/turkey-sent-indicted-turkish-al-qaeda-figure-to-stockholm-right-after-unrest-violent-protests-in-sweden/",
+  "https://nordicmonitor.com/2022/10/turkey-released-isis-woman-who-was-on-suicide-bombers-list/",
+  "https://nordicmonitor.com/2022/09/isis-opened-office-in-turkey-to-target-europe-russia-caucasus/",
+  "https://defence-blog.com/slovak-army-gets-leopard-tanks-under-swap-deal-for-ukraine/"]},
+ {n:"Azerbaijan / Karabakh / Armenia / Georgia",short:"Caucasus",l:[]},
+ {n:"Scandinavia",l:["https://defence-blog.com/norway-orders-more-south-korean-made-thunder-howitzers/"]},
+ {n:"UK / Ireland",threat:"Current threat level UK: BEYOND CRITICAL; LOST!",l:[]},
+ {n:"Middle East",l:[
+  ["https://www.investigativeproject.org/9288/qaradawi-equally-radical-successor","Qaradawi's equally radical successor"],
+  "https://www.jihadwatch.org/2022/11/navy-coast-guard-intercept-boat-carrying-180-tons-of-iranian-explosive-material-to-yemen",
+  ["https://sof.news/syria/conflict-in-syria/","Conflict in Syria"]]},
+ {n:"Far East / Afghanistan / Pakistan / Iran / Bangladesh / India / Nepal",short:"Iran to India",l:[
+  "https://www.jihadwatch.org/2022/11/iran-326-dead-15000-arrested-security-forces-open-fire-on-protesters-at-tehran-metro-station",
+  "https://www.jihadwatch.org/2022/11/india-muslim-pushes-hindu-girl-to-her-death-after-she-refuses-to-convert-to-islam-and-marry-him",
+  "https://www.jihadwatch.org/2022/11/maldives-14-muslims-arrested-for-islamic-state-jihad-massacre-plot"]},
+ {n:"Myanmar / Thailand / Laos / Cambodia / Philippines / Vietnam / South Korea / Japan",short:"Southeast Asia & Japan",l:[
+  "https://www.nknews.org/pro/why-japans-ability-to-detect-north-korean-missiles-may-be-better-than-it-seems/"]},
+ {n:"Asia / Malaysia / Brunei / Indonesia / Singapore",short:"Malaysia & Indonesia",l:[]},
+ {n:"North Korea",l:[
+  "https://gellerreport.com/2022/11/biden-says-unclear-if-china-can-stop-another-north-korea-nuclear-test.html/",
+  "https://www.nknews.org/2022/11/north-korea-fires-suspected-intercontinental-ballistic-missile-eastward-seoul/"]},
+ {n:"China",read:"“Bully of Asia,” “Deceiving the Sky,” “The Art of War,” “The Hundred-Year Marathon,” “The World According to Xi,” “Showdown,” “Stealth War,” “China's Vision of Victory,” “The Kill Chain,” “Unrestricted Warfare,” “The China Threat,” and “Sources and Techniques of Obtaining National Defense Science and Technology Intelligence”",l:[
+  "https://www.voanews.com/a/china-attacking-taiwan-would-be-mistake-like-russia-s-in-ukraine-us-general-says/6838124.html",
+  "https://www.theguardian.com/us-news/2022/nov/16/us-court-sentences-chinese-spy-for-stealing-trade-secrets",
+  "https://gellerreport.com/2022/11/bidens-weakness-on-full-display.html/"]},
+ {n:"Russia",l:[["https://www.investigativeproject.org/9285/iran-missiles-keep-russian-invasion-of-ukraine","Iran missiles keep Russian invasion of Ukraine going"]]},
+ {n:"Cybersecurity / Space Force",short:"Cyber & Space",l:[]},
+ {n:"OIC / OSCE / UN / IMA / CPCC",short:"OIC & UN",read:"“Catastrophic Failure,” Part IV, by Stephen Coughlin",l:[
+  "https://leohohmann.com/2022/11/10/john-kerry-spills-the-beans-at-u-n-s-cop27-meeting-they-want-to-replace-capitalism-with-a-new-economic-system/",
+  "https://leohohmann.com/2022/11/17/fda-green-lights-lab-grown-meat-in-submission-to-wef-globalist-agenda/",
+  ["https://www.oic-oci.org/topic/?t_id=37847&ref=26018&lan=en","Organisation of Islamic Cooperation statement"]]}
+];
+const SRC={"gellerreport.com":"Geller Report","leohohmann.com":"LeoHohmann.com","www.jihadwatch.org":"Jihad Watch","www.theguardian.com":"The Guardian","understandingthethreat.com":"Understanding the Threat","www.dvidshub.net":"DVIDS","www.voanews.com":"VOA News","www.jpost.com":"Jerusalem Post","sof.news":"SOF News","www.baltictimes.com":"The Baltic Times","www.defensenews.com":"Defense News","nordicmonitor.com":"Nordic Monitor","defence-blog.com":"Defence Blog","www.investigativeproject.org":"The Investigative Project","www.nknews.org":"NK News","www.oic-oci.org":"OIC"};
+const SMALL=new Set("a an and the of to in on for at by is as or from with after before over under into".split(" "));
+function title(u){
+  const p=new URL(u).pathname.split("/").filter(Boolean);
+  let s=p[p.length-1].replace(/\.html?$/,"");
+  if(/^article-\d+$|^\d+$/.test(s)&&p.length>1)s=p[p.length-2];
+  s=s.replace(/_+/g," ").replace(/-+/g," ").replace(/\s+/g," ").trim();
+  return s.split(" ").map((w,i)=>i&&SMALL.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(" ")
+   .replace(/\bU S\b/g,"U.S.").replace(/\bUs\b/g,"US").replace(/\bFbi\b/g,"FBI").replace(/\bNato\b/g,"NATO").replace(/\bIsis\b/g,"ISIS").replace(/\bUav\b/g,"UAV").replace(/\bFda\b/g,"FDA").replace(/\bWef\b/g,"WEF").replace(/\bG20\b/i,"G20").replace(/\bCop27\b/,"COP27").replace(/\bDod\b/,"DoD").replace(/\bJan 6\b/,"Jan. 6")
+   .replace(/\bU N S\b/,"U.N.'s").replace(/ S\b/g,"'s").replace(/\bWere Not\b/,"We're Not")
+   .replace(/\b(China|Trudeau|Canada|Japan|Biden)s\b/g,"$1's").replace(/^Xi Trudeau Canada China G20$/,"Xi and Trudeau Clash at the G20");
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let total=0,html="",chips="";
+R.forEach(r=>{
+  const id=slug(r.short||r.n);
+  chips+=`<a href="#${id}" class="${r.l.length?"":"empty"}">${esc(r.short||r.n)}</a>`;
+  let body="";
+  if(r.threat)body+=`<div class="threat">${esc(r.threat)}</div>`;
+  (r.notes||[]).forEach(t=>body+=`<p class="note">${esc(t)}</p>`);
+  if(r.read)body+=`<p class="note"><b>Recommended reading:</b> ${esc(r.read)}</p>`;
+  if(r.l.length){
+    body+="<ul>"+r.l.map(x=>{
+      const u=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:title(u),h=new URL(u).hostname;
+      total++;
+      return `<li data-s="${esc((t+" "+(SRC[h]||h)+" "+r.n).toLowerCase())}"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="t">${esc(t)}</span><span class="src">${esc(SRC[h]||h)}</span><span class="ext" aria-hidden="true">↗</span></a></li>`;
+    }).join("")+"</ul>";
+  }else if(!r.notes){body+=`<p class="none">No links this update.</p>`}
+  html+=`<section class="region" id="${id}" data-r="${esc(r.n.toLowerCase())}"><div class="rhd"><h2>${esc(r.n)}</h2><span class="count">${r.l.length} link${r.l.length===1?"":"s"}</span></div>${body}</section>`;
+});
+document.getElementById("list").innerHTML=html;
+document.getElementById("chips").innerHTML=chips;
+document.getElementById("nLinks").textContent=total;
+document.getElementById("nRegions").textContent=R.length;
+const q=document.getElementById("q");
+q.addEventListener("input",()=>{
+  const v=q.value.trim().toLowerCase();let any=false;
+  document.querySelectorAll("section.region").forEach(sec=>{
+    const regionHit=sec.dataset.r.includes(v);let n=0;
+    sec.querySelectorAll("li").forEach(li=>{const hit=!v||regionHit||li.dataset.s.includes(v);li.style.display=hit?"":"none";if(hit)n++});
+    const show=!v||n>0||(regionHit&&v);sec.style.display=show?"":"none";if(show)any=true;
+  });
+  document.getElementById("nores").style.display=any?"none":"block";
+});
+</script>
+</body>
+</html>

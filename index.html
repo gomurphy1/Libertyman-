@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="background:#f5c542;color:#111;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;position:relative;z-index:50">Design preview for John Moore. This is not the official site. Visit <a href="https://www.thelibertyman.com/" style="color:#111">thelibertyman.com</a>.</div>
+<title>The Liberty Man Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a full website for a veteran broadcaster, confident and serious
+   IDEA a broadcast studio: the on-air light is the heartbeat of the site
+   PICTURE JR in a dark studio hero with a live on-air status panel
+   COLOUR studio black, white, on-air red #d0142c, field olive #4d5a2c
+   TYPE Barlow Condensed 800 + Barlow
+   LAYOUT laptop: full-bleed studio hero, photo right, title and live panel left; phone: title, photo, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#121417,#eceae6);--mute:light-dark(#585c63,#a3a7ad);--line:light-dark(#e3e3df,#262a30);--zone:light-dark(#f1f2ea,#171a16);--card:light-dark(#ffffff,#15181c);--red:#d0142c;--olive:light-dark(#4d5a2c,#9fb06a);--studio:#0c0e11}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.02;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--studio);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(12,14,17,.94);backdrop-filter:blur(8px);color:#fff;padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) 12px max(5vw,16px,env(safe-area-inset-left,0px))}
+.hd{display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.logo{font-family:"Barlow Condensed";font-weight:800;font-size:24px;text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(208,20,44,.25)}
+nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;font-size:15px;opacity:.85}
+nav a:hover{opacity:1;color:#ff6b7c}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#b00f24}
+.btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}.btn.ghost:hover{border-color:#fff}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.hero{background:var(--studio);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:end}
+.hero .txt{padding-bottom:clamp(44px,6vw,88px)}
+.hero h1{font-size:clamp(52px,7.4vw,96px);font-weight:800;margin:18px 0 18px}
+.lede{font-size:clamp(18px,1.7vw,21px);color:#c9ccd1;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 30px}
+.photo{position:relative;align-self:stretch;min-height:440px}
+.photo img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;max-height:600px;width:auto;max-width:none;filter:grayscale(.85) contrast(1.08) brightness(.95);-webkit-mask:radial-gradient(ellipse 48% 62% at 50% 52%,#000 50%,transparent 100%);mask:radial-gradient(ellipse 48% 62% at 50% 52%,#000 50%,transparent 100%)}
+.photo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(208,20,44,.28),transparent 55%);pointer-events:none}
+.onair{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 16px 7px 12px;font-weight:600;font-size:14px;letter-spacing:.02em}
+.lamp{width:12px;height:12px;border-radius:50%;background:#5b5f66}
+.live .lamp{background:var(--red);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(208,20,44,.7)}50%{box-shadow:0 0 0 9px rgba(208,20,44,0)}}
+@media(prefers-reduced-motion:reduce){.live .lamp{animation:none}}
+.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14);max-width:620px}
+.panel div{padding:16px 16px 0 0}
+.panel b{display:block;font-family:"Barlow Condensed";font-size:30px;font-weight:700;white-space:nowrap}
+.panel span{font-size:14px;color:#a8acb2}
+.listen{background:var(--red);color:#fff;padding-block:22px}
+.listen .wrap{display:flex;gap:14px 34px;flex-wrap:wrap;align-items:center}
+.listen strong{font-family:"Barlow Condensed";font-size:24px;font-weight:700}
+.listen a{text-decoration:none;font-weight:600;border-bottom:1px solid rgba(255,255,255,.5)}
+.listen span{white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.brief img{width:100%;border-radius:6px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+.tag{display:inline-block;background:var(--zone);color:var(--olive);font-weight:600;font-size:14px;padding:4px 12px;border-radius:3px;margin-bottom:16px}
+.muted{color:var(--mute)}
+.about{background:var(--zone)}
+.about img{width:100%;border-radius:6px;display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin-top:26px}
+.facts b{display:block;font-family:"Barlow Condensed";font-size:40px;font-weight:800;color:var(--olive);line-height:1}
+.facts span{font-size:15px;color:var(--mute)}
+.sec-hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sec-hd p{max-width:30em;margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--red);transform:translateY(-2px)}
+.card .price{font-family:"Barlow Condensed";font-weight:700;font-size:22px;color:var(--red);margin-top:auto;padding-top:8px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+a.card{text-decoration:none;color:inherit}
+.card .price a{text-decoration:none;border-bottom:1px solid currentColor}
+.ico{width:44px;height:44px;border-radius:50%;background:var(--zone);display:grid;place-items:center;margin-bottom:6px}
+.ico svg{width:22px;height:22px;stroke:var(--olive);fill:none;stroke-width:1.8}
+.library{background:var(--studio);color:#fff}
+.library .card{background:#15181c;border-color:#272b31;color:#fff}
+.library .card p{color:#a8acb2}
+.library .count{font-family:"Barlow Condensed";font-weight:800;font-size:46px;color:#fff;line-height:1}
+.library .muted{color:#a8acb2}
+.prague{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;border-block:1px solid var(--line)}
+.medal{width:88px;height:88px}
+.contact .two{align-items:start}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:16px Barlow,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sent{background:var(--zone);border-left:4px solid var(--olive);padding:14px 16px;border-radius:4px}
+.cinfo p{margin:0 0 18px}.cinfo b{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.cinfo a,.cinfo span{font-size:20px;font-weight:600;text-decoration:none}
+footer{background:var(--studio);color:#a8acb2;font-size:15px}
+footer .wrap{display:flex;gap:16px 30px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#d7d9dc;text-decoration:none;margin-right:18px}
+.note{font-size:13px;color:#7d8187;width:100%}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prague{grid-template-columns:auto minmax(0,1fr)}.prague .btn{grid-column:1/-1;justify-self:start}}
+@media(max-width:760px){nav{display:none}.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0;order:0}.photo{min-height:360px;order:1}.panel{order:2}.grid3{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.hdcta{margin-left:auto}}
+</style>
+
+<header><div class="hd">
+  <a class="logo" href="#top"><i></i>The Liberty Man</a>
+  <nav><a href="#show">The Show</a><a href="#briefing">Briefings</a><a href="#about">About John</a><a href="#services">Services</a><a href="#library">Library</a><a href="shop.html">Shop</a><a href="#contact">Contact</a></nav>
+  <a class="btn red hdcta" style="min-height:40px;padding:0 16px;font-size:15px" href="http://republicbroadcasting.org/listen-live/">Listen live</a>
+</div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div class="txt">
+    <div class="onair" id="onair"><span class="lamp"></span><span id="status">Checking broadcast status…</span></div>
+    <h1>The John Moore Show</h1>
+    <p class="lede">Vietnam veteran, former Green Beret and investigator John Moore asks the questions the mainstream media won't. Live on the Republic Broadcasting Network every weekday morning.</p>
+    <div class="cta">
+      <a class="btn red" href="http://republicbroadcasting.org/listen-live/">&#9654;&nbsp; Listen live on RBN</a>
+      <a class="btn ghost" href="https://rumble.com/c/c-7018790" target="_blank" rel="noopener">Watch the Intelligence Briefing</a>
+    </div>
+    <div class="panel">
+      <div><b>7–10 AM</b><span>Central, Mon–Fri</span></div>
+      <div><b>Wednesdays</b><span>Video briefing on Rumble</span></div>
+      <div><b>605-313-0163</b><span>Listen by phone</span></div>
+    </div>
+  </div>
+  <div class="photo"><img src="img/jr.jpg" alt="John Moore, host of The John Moore Show"></div>
+</div></section>
+
+<section class="listen band" id="show"><div class="wrap">
+  <strong>Tune in your way</strong>
+  <span><a href="http://tunein.com/radio/RBN-s54650/">TuneIn app</a></span>
+  <span><a href="https://www.talkstreamlive.com/program/rbn">TalkStream Live</a></span>
+  <span><a href="http://www.republicbroadcastingarchives.org/category/john-moore/">RBN archives</a></span>
+  <span><a href="https://rumble.com/user/123thejohnmooreshow123">Watch live on Rumble</a></span>
+  <span>Satellite: Galaxy 19, RBN1</span>
+  <span>Help line: 800-724-2719 ext. 3</span>
+</div></section>
+
+<section class="band brief" id="briefing"><div class="wrap two">
+  <a href="https://rumble.com/c/c-7018790" target="_blank" rel="noopener"><img src="img/briefing.jpg" alt="Intelligence Briefing with John Moore"></a>
+  <div>
+    <span class="tag">New every Wednesday</span>
+    <h2>Intelligence Briefing with John Moore</h2>
+    <p class="muted" style="margin-top:16px">A weekly video briefing drawing on open-source intelligence and decades of field experience. Watch the latest episode on Rumble, or catch up on YouTube, BitChute and Odysee.</p>
+    <div class="cta" style="margin-bottom:0"><a class="btn dark" href="https://rumble.com/c/c-7018790" target="_blank" rel="noopener">Watch on Rumble</a><a class="btn" style="border-color:var(--line)" href="https://www.youtube.com/@jrliberty">YouTube</a><a class="btn" style="border-color:var(--line)" href="https://www.bitchute.com/channel/lmygBGzsgX3I/">BitChute</a><a class="btn" style="border-color:var(--line)" href="https://odysee.com/@thelibertyman:e">Odysee</a></div>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap two">
+  <div>
+    <span class="tag">About John</span>
+    <h2>Fighting terrorism since 1967</h2>
+    <p style="margin-top:16px"><a href="https://www.thelibertyman.com/bio.html" style="float:right;margin-left:12px;font-weight:600">Full bio →</a>John walked night patrols in Vietnam, flew combat missions over Vietnam and Cambodia, and went on to the Green Berets at Fort Bragg. Since then he has worked special and covert operations, executive protection, private investigation and homicide, and spent years interviewing Navy veterans for his Planet X research.</p>
+    <div class="facts">
+      <div><b>57</b><span>combat missions as aircrew</span></div>
+      <div><b>1980s</b><span>NRA certified instructor since</span></div>
+      <div><b>2017</b><span>Prague Peace Prize laureate</span></div>
+    </div>
+  </div>
+  <img src="img/collage.jpg" alt="John Moore through the years: motorcycle, studio, parachute gear and Vietnam">
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="sec-hd"><h2>Work with John</h2><p class="muted">Consulting, training and security services from John and his contracted associates.</p></div>
+  <div class="grid3">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><h3>Private consultations</h3><p>One-on-one guidance for individuals, families and groups, by phone or Skype, or in person.</p><div class="price"><a href="#contact">$250 / hour · $3,000 / day in person</a></div></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>Firearms training</h3><p>Proficiency and safety instruction from a longtime NRA certified instructor, including Missouri concealed carry permit training.</p><div class="price"><a href="https://www.thelibertyman.com/services.html">Missouri CCW classes</a></div></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Security consulting</h3><p>Tactical and strategic security, emergency management, and property and personal protection for groups, churches and organizations.</p><div class="price"><a href="https://www.thelibertyman.com/services.html">Quoted per engagement</a></div></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18V9l6-4 6 4v9M10 18v-5h4v5"/></svg></div><h3>Public speaking</h3><p>Presentations and keynotes. Corporate pricing applies; churches and small groups are welcome to ask.</p><div class="price"><a href="#contact">Contact for dates</a></div></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5h8v2M3 12h18"/></svg></div><h3>Procurement brokering</h3><p>Pre-purchase inspections, import and customs compliance, export papers, tax stamps and BATFE forms.</p><div class="price"><a href="https://www.thelibertyman.com/services.html">Quoted per order</a></div></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>The Liberty Man Shop</h3><p>The Rocket Heater, the Energy Cleaner, John's DVDs and books, Faraday bags, and partners like EMP Shield, AMSOIL and doTERRA.</p><div class="price"><a href="shop.html">Visit the shop</a></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-block:0 clamp(44px,6vw,88px)"><div class="wrap prague">
+  <svg class="medal" viewBox="0 0 88 88" aria-hidden="true"><path d="M30 2h12l-6 30zM46 2h12l-12 30z" fill="var(--red)"/><circle cx="44" cy="54" r="30" fill="#c9a14a"/><circle cx="44" cy="54" r="23" fill="none" stroke="#f3d98c" stroke-width="2"/><path d="M44 40l4 9 10 1-7.5 7 2 10-8.5-5-8.5 5 2-10-7.5-7 10-1z" fill="#f3d98c"/></svg>
+  <div><h3>2017 Prague Peace Prize</h3><p class="muted" style="margin:6px 0 0">Awarded at the Lucerna Great Hall during the "From Illusion to Reality" conference. The recorded speech has been viewed more than 300,000 times.</p></div>
+  <a class="btn dark" href="https://www.thelibertyman.com/prague.html">Read the story</a>
+</div></section>
+
+<section class="band library" id="library"><div class="wrap">
+  <div class="sec-hd"><h2>The research library</h2><p class="muted">Years of documents, downloads and research, organized and free to read.</p></div>
+  <div class="grid3">
+    <a class="card" href="https://www.thelibertyman.com/COVID-19-News.html"><div class="count">230+</div><h3>COVID-19 news archive</h3><p>Links, studies and video reports collected since 2020.</p></a>
+    <a class="card" href="https://www.thelibertyman.com/downloads/index.php"><div class="count">50</div><h3>State constitutions</h3><p>Every US state constitution, in one free download.</p></a>
+    <a class="card" href="https://www.thelibertyman.com/downloads/index.php"><div class="count">110</div><h3>PDF documents</h3><p>Reports, letters and reference papers, now searchable by topic.</p></a>
+    <a class="card" href="osint.html"><div class="count">OSINT</div><h3>Open source intelligence</h3><p>Monthly briefings and source material from the field.</p></a>
+    <a class="card" href="https://www.thelibertyman.com/downloads/index.php"><div class="count">X</div><h3>Planet X files</h3><p>John's research, sky maps and Navy veteran interviews.</p></a>
+    <a class="card" href="https://www.thelibertyman.com/emp-events.html"><div class="count">EMP</div><h3>Grid-down readiness</h3><p>What happens after a high-altitude EMP, and how to prepare.</p></a>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap two">
+  <div class="cinfo">
+    <h2 style="margin-bottom:24px">Get in touch</h2>
+    <p><b>Phone, 11 AM to 5 PM Central weekdays</b><a href="tel:+13149653007">314-965-3007</a></p>
+    <p><b>Email</b><a href="mailto:thelibertyman@aol.com">thelibertyman@aol.com</a></p>
+    <p><b>Mail</b><span>P.O. Box 201, Davisville, MO 65456</span></p>
+  </div>
+  <form id="f">
+    <div class="row2"><label for="nm">Name<input id="nm" required></label><label for="em">Email<input id="em" type="email" required></label></div>
+    <label for="topic">I'm asking about<select id="topic"><option>A private consultation</option><option>Firearms training</option><option>Security consulting</option><option>A speaking engagement</option><option>The show</option><option>Something else</option></select></label>
+    <label for="msg">Message<textarea id="msg"></textarea></label>
+    <button class="btn red" style="justify-self:start;cursor:pointer" type="submit">Send message</button>
+    <div class="sent" id="sent" hidden>This is a design preview, so nothing was sent. On the finished site this form will go to John's inbox.</div>
+  </form>
+</div></section>
+
+<footer class="band" style="padding-block:34px"><div class="wrap">
+  <div><a href="https://www.thelibertyman.com/fair_use.html">Fair use notice</a><a href="https://www.thelibertyman.com/privacy.html">Privacy policy</a><a href="https://www.thelibertyman.com/terms.html">Terms of use</a><a href="https://www.facebook.com/thejohnmooreshow">Facebook</a><a href="https://x.com/jrliberty5">X</a><a href="https://truthsocial.com/@jrlibertyman">Truth Social</a><a href="https://gab.com/The_John_Moore_Show">Gab</a></div>
+  <div>© 2026 John Moore · TheLibertyMan.com</div>
+  <div class="note">Design concept for review. Content is drawn from the current thelibertyman.com; links point to the current site's pages; the contact form is a placeholder until the new site is built.</div>
+</div></footer>
+
+<script>
+{
+  const el=document.getElementById('onair'),st=document.getElementById('status');
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function upd(){
+    const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+    const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h=(+p.hour%24)+(+p.minute)/60;
+    const weekday=d>=1&&d<=5;
+    if(weekday&&h>=7&&h<10){el.classList.add('live');st.textContent='On air now · Live on RBN';return}
+    el.classList.remove('live');
+    let n=d,first=true;
+    while(true){if(n>=1&&n<=5&&!(first&&h>=7))break;n=(n+1)%7;first=false}
+    const when=n===d?'today':(n===(d+1)%7?'tomorrow':days[n]);
+    st.textContent='Off air · Next live show '+when+' at 7:00 AM Central';
+  }
+  upd();setInterval(upd,60000);
+  const f=document.getElementById('f');
+  f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').hidden=false});
+}
+</script>
+
+</body></html>

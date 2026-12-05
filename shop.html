@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shop · The Liberty Man</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#121417,#eceae6);--mute:light-dark(#585c63,#a3a7ad);--line:light-dark(#e3e3df,#262a30);--zone:light-dark(#f1f2ea,#171a16);--card:light-dark(#ffffff,#15181c);--red:#d0142c;--olive:light-dark(#4d5a2c,#9fb06a);--studio:#0c0e11}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(130px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+p{margin:0 0 10px}
+.wrap{max-width:1180px;margin:0 auto}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--studio);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(12,14,17,.95);backdrop-filter:blur(8px);color:#fff;padding-block:12px}
+.hd{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-family:"Barlow Condensed";font-weight:800;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(208,20,44,.25)}
+.hdnav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+.hdnav a{text-decoration:none;font-weight:500;font-size:15px;opacity:.85}
+.hdnav a:hover{opacity:1;color:#ff6b7c}
+.hero{background:var(--studio);color:#fff;padding-block:clamp(36px,5vw,64px)}
+.kicker{color:#ff6b7c;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:14px}
+.hero h1{font-size:clamp(42px,6vw,72px);font-weight:800;margin:10px 0 12px}
+.lede{color:#c9ccd1;max-width:40em;font-size:18px;margin:0}
+.jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.jump a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3)}
+.jump a:hover{border-color:#fff}
+section.blk{padding-block:clamp(40px,5vw,72px)}
+section.alt{background:var(--zone)}
+.shd{margin-bottom:26px;max-width:46em}
+.shd h2{font-size:clamp(32px,4.2vw,46px);font-weight:800;margin-bottom:8px}
+.shd p{color:var(--mute);margin:0}
+.feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:24px;font-weight:700}
+.card p{color:var(--mute);font-size:16px;margin:0}
+.big h3{font-size:30px}
+.badge{align-self:flex-start;background:var(--zone);color:var(--olive);font-weight:600;font-size:13px;padding:3px 10px;border-radius:3px}
+.price{font-family:"Barlow Condensed";font-weight:700;font-size:26px;color:var(--red);margin-top:auto;padding-top:6px;line-height:1.1}
+.price small{display:block;font-family:Barlow;font-size:14px;font-weight:500;color:var(--mute)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent;transition:background .15s,transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#b00f24}
+.btn.line{border-color:var(--line)}.btn.line:hover{border-color:var(--ink)}
+.bags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bag{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.bag b{font-family:"Barlow Condensed";font-size:22px}
+.bag span{color:var(--mute);font-size:15px}
+.bag .btns{margin-top:auto}
+.bag .btn{min-height:40px;padding:0 12px;font-size:14px;flex:1}
+.partner{border-top:4px solid var(--olive)}
+.disclose{font-size:14px;color:var(--mute);margin-top:18px;max-width:52em}
+.order{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.order div{border-left:4px solid var(--red);padding:4px 0 4px 16px}
+.order b{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.order a,.order span{font-size:19px;font-weight:600;text-decoration:none}
+footer{background:var(--studio);color:#a8acb2;font-size:14px;padding-block:26px}
+footer a{color:#d7d9dc}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bags{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.feature,.grid,.order{grid-template-columns:minmax(0,1fr)}.hdnav{display:none}.back{margin-left:auto}}
+</style>
+</head>
+<body><div style="background:#f5c542;color:#111;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px;position:relative;z-index:50">Design preview for John Moore. This is not the official site. Visit <a href="https://www.thelibertyman.com/" style="color:#111">thelibertyman.com</a>.</div>
+<header><div class="hd wrap pad">
+  <a class="logo" href="index.html"><i></i>The Liberty Man</a>
+  <nav class="hdnav"><a href="index.html#show">The Show</a><a href="index.html#services">Services</a><a href="index.html#library">Library</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap pad">
+  <div class="kicker">The Liberty Man Shop</div>
+  <h1>Gear, books and briefings from John</h1>
+  <p class="lede">Products John makes, sells and stands behind, plus a few partners he uses himself. Every purchase supports the show.</p>
+  <div class="jump"><a href="#johns">John's products</a><a href="#media">DVDs &amp; books</a><a href="#bags">Faraday bags</a><a href="#partners">Partners</a></div>
+</div></section>
+
+<section class="blk" id="johns"><div class="wrap pad">
+  <div class="shd"><h2>John's products</h2><p>Sold directly by John. Questions before you buy? Call or email and he'll answer them himself.</p></div>
+  <div class="feature">
+    <div class="card big">
+      <span class="badge">Sold direct, no markup</span>
+      <h3>GEN-2 Liberator Rocket Heater</h3>
+      <p>A wood and pellet heater that burns either fuel with no electricity and no moving parts. Sold at factory price. Canadian buyers order through woodcookstoves.ca; Alaska, Hawaii and overseas, call for a shipping quote.</p>
+      <div class="price">$2,474.19 – $2,904.19<small>Including tax</small></div>
+      <div class="btns"><a class="btn red" href="https://www.paypal.com/ncp/payment/889VJDBPK2BS6" target="_blank" rel="noopener">Buy now</a><a class="btn line" href="https://www.thelibertyman.com/rocket-stove.html" target="_blank" rel="noopener">Full details</a></div>
+    </div>
+    <div class="card big">
+      <span class="badge">Shipping included (US)</span>
+      <h3>The Energy Cleaner</h3>
+      <p>A low-voltage device that alternates opposite charges in roughly 15-minute cycles over 1 to 12 hours. See the full page for how John uses it. Also available as the 528 Energy Cleaner for $500.</p>
+      <div class="price">$350<small>528 model $500</small></div>
+      <div class="btns"><a class="btn red" href="https://www.paypal.com/ncp/payment/2K98A7GAPGNB4" target="_blank" rel="noopener">Buy now</a><a class="btn line" href="https://www.thelibertyman.com/energy_cleaner.html" target="_blank" rel="noopener">Full details</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="blk alt" id="media"><div class="wrap pad">
+  <div class="shd"><h2>DVDs &amp; books</h2><p>John's presentations and conferences on preparedness, terrorism, climate and Planet X.</p></div>
+  <div class="grid">
+    <div class="card"><span class="badge">Conference DVD</span><h3>The Heavens Are Shaking</h3><p>Planet X and global disasters, with John and three guest experts.</p><div class="price">$40</div><div class="btns"><a class="btn red" href="https://www.1shoppingcart.com/SecureCart/SecureCart.aspx?mid=F9EEB4F0-693C-451F-B533-CECA585B8A06&amp;pid=43a6d825e9a1472da168b6a40a6b83a5" target="_blank" rel="noopener">Order</a></div></div>
+    <div class="card"><span class="badge">DVD</span><h3>Family Safety in Perilous Times, Vol. I</h3><p>Threat assessment, survival skills, equipment, and family and workplace planning.</p><div class="price">$25<small>+ $3 shipping</small></div><div class="btns"><a class="btn red" href="https://py.pl/3KW1zMTVGEd" target="_blank" rel="noopener">Order</a></div></div>
+    <div class="card"><span class="badge">DVD</span><h3>Family Safety in Perilous Times, Vol. II</h3><p>Emergency communications, EMP protection, alternative health, and chemical, biological and nuclear safety.</p><div class="price">$25<small>+ $3 shipping</small></div><div class="btns"><a class="btn red" href="https://py.pl/29dhUG" target="_blank" rel="noopener">Order</a></div></div>
+    <div class="card"><span class="badge">DVD</span><h3>Terrorism: What the Government Isn't Telling You</h3><p>A 2 hr 40 min presentation on terrorism threats and preparedness.</p><div class="price">$25<small>+ $3 shipping</small></div><div class="btns"><a class="btn red" href="https://py.pl/7WIQmY6s9Br" target="_blank" rel="noopener">Order</a></div></div>
+    <div class="card"><span class="badge">2-disc set</span><h3>Global Warming: What the Government Isn't Telling You</h3><p>The original DVD plus the 2010 update.</p><div class="price">$25<small>+ $3 shipping</small></div><div class="btns"><a class="btn red" href="https://py.pl/1dIgnBrs6shc" target="_blank" rel="noopener">Order</a></div></div>
+    <div class="card"><span class="badge">DVD</span><h3>Violent Climate Change</h3><p>John's 2 hr 16 min presentation from Prague.</p><div class="price">$25<small>+ $3 shipping</small></div><div class="btns"><a class="btn red" href="https://py.pl/izMYq" target="_blank" rel="noopener">Order</a></div></div>
+    <div class="card"><span class="badge">Film</span><h3>Are We Alone in the Universe?</h3><p>Includes an interview with a U.S. Naval Observatory astronomer; produced from Zecharia Sitchin's book.</p><div class="price">$49.95</div><div class="btns"><a class="btn red" href="https://py.pl/7t9nF09aXRY" target="_blank" rel="noopener">Order</a></div></div>
+    <div class="card"><span class="badge">Book</span><h3>Six Ways In, Twelve Ways Out</h3><p>The outdoor survival manual John recommends to every listener.</p><div class="price">$30<small>+ $4.75 shipping</small></div><div class="btns"><a class="btn red" href="https://www.1shoppingcart.com/SecureCart/SecureCart.aspx?mid=F9EEB4F0-693C-451F-B533-CECA585B8A06&amp;pid=87f48d816b294c3b8d726e24c30eb61b" target="_blank" rel="noopener">Order</a></div></div>
+  </div>
+</div></section>
+
+<section class="blk" id="bags"><div class="wrap pad">
+  <div class="shd"><h2>Faraday bags</h2><p>Re-closable metallic-film bags for phones, tablets, laptops and other static-sensitive electronics.</p></div>
+  <div class="bags">
+    <div class="bag"><b>Phone size</b><span>4 × 6 in · $1 each, or $4 for 5</span><div class="btns"><a class="btn red" href="https://www.1shoppingcart.com/SecureCart/SecureCart.aspx?mid=F9EEB4F0-693C-451F-B533-CECA585B8A06&amp;pid=e823a81723234de4b8245c452a757925" target="_blank" rel="noopener">1 for $1</a><a class="btn line" href="https://www.1shoppingcart.com/SecureCart/SecureCart.aspx?mid=F9EEB4F0-693C-451F-B533-CECA585B8A06&amp;pid=2dcaa95c12e94ce284d01bdaace1c259" target="_blank" rel="noopener">5 for $4</a></div></div>
+    <div class="bag"><b>Tablet size</b><span>8 × 10 in · $1.50 each, or $5 for 5</span><div class="btns"><a class="btn red" href="https://www.1shoppingcart.com/SecureCart/SecureCart.aspx?mid=F9EEB4F0-693C-451F-B533-CECA585B8A06&amp;pid=5f1025b8a0b24dbf88616adc9851a94e" target="_blank" rel="noopener">1 for $1.50</a><a class="btn line" href="https://www.1shoppingcart.com/SecureCart/SecureCart.aspx?mid=F9EEB4F0-693C-451F-B533-CECA585B8A06&amp;pid=2dbbe7435c3b4213891758e2dff34573" target="_blank" rel="noopener">5 for $5</a></div></div>
+    <div class="bag"><b>Laptop size</b><span>18 × 18 in · $3.50 each, or $15 for 5</span><div class="btns"><a class="btn red" href="https://www.1shoppingcart.com/SecureCart/SecureCart.aspx?mid=F9EEB4F0-693C-451F-B533-CECA585B8A06&amp;pid=630b4347763c4e6e92c9e3717afd9048" target="_blank" rel="noopener">1 for $3.50</a><a class="btn line" href="https://www.1shoppingcart.com/SecureCart/SecureCart.aspx?mid=F9EEB4F0-693C-451F-B533-CECA585B8A06&amp;pid=8e28176562d94ac295832bac9a5c5253" target="_blank" rel="noopener">5 for $15</a></div></div>
+    <div class="bag"><b>Mixed bundle</b><span>5 of each size, 15 bags</span><div class="btns"><a class="btn red" href="https://www.1shoppingcart.com/SecureCart/SecureCart.aspx?mid=F9EEB4F0-693C-451F-B533-CECA585B8A06&amp;pid=fd9753265d9f449785f7530ea1fd3928" target="_blank" rel="noopener">15 for $22</a></div></div>
+  </div>
+</div></section>
+
+<section class="blk alt" id="partners"><div class="wrap pad">
+  <div class="shd"><h2>John's partners</h2><p>Companies John uses and recommends. Ordering through these links credits the show at no extra cost to you.</p></div>
+  <div class="grid">
+    <div class="card partner"><span class="badge">Grid-down protection</span><h3>EMP Shield</h3><p>Surge and EMP protection for your home, vehicle and generator.</p><div class="btns" style="margin-top:auto"><a class="btn red" href="https://empshield.com/JohnMooreShow" target="_blank" rel="noopener">Shop EMP Shield</a></div></div>
+    <div class="card partner"><span class="badge">Synthetic lubricants</span><h3>AMSOIL</h3><p>Motor oil, filters and lubricants for cars, trucks, generators and equipment.</p><div class="btns" style="margin-top:auto"><a class="btn red" href="http://www.amsoil.com/StoreFront/default.aspx?zo=2028677" target="_blank" rel="noopener">Shop AMSOIL</a></div></div>
+    <div class="card partner"><span class="badge">Essential oils</span><h3>doTERRA</h3><p>Essential oils and wellness products, through John's doTERRA store.</p><div class="btns" style="margin-top:auto"><a class="btn red" href="https://www.doterra.com/US/en/site/johnmoore12" target="_blank" rel="noopener">Shop doTERRA</a></div></div>
+  </div>
+  <p class="disclose">Disclosure: John may earn a commission on purchases made through partner links.</p>
+</div></section>
+
+<section class="blk"><div class="wrap pad">
+  <div class="shd"><h2>Order by phone or mail</h2><p>Prefer not to buy online? John takes orders directly.</p></div>
+  <div class="order">
+    <div><b>Phone, 11 AM to 5 PM Central weekdays</b><a href="tel:+13149653007">314-965-3007</a></div>
+    <div><b>Email</b><a href="mailto:thelibertyman@aol.com">thelibertyman@aol.com</a></div>
+    <div><b>Check or money order</b><span>John Moore, P.O. Box 201, Davisville, MO 65456-0201</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap pad">© 2026 John Moore · <a href="index.html">TheLibertyMan.com</a></div></footer>
+</body>
+</html>
